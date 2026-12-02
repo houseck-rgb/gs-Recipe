@@ -682,6 +682,36 @@ body{padding-top:var(--tb)!important;position:static!important}
 #rcp-zoom img{max-width:100%;max-height:100%}
 .ck-time{flex-shrink:0;align-self:center;font-size:14px;font-weight:700;color:#b8862f;font-variant-numeric:tabular-nums;margin-left:6px}
 .ck-time:empty{display:none}
+
+/* ══ 진행률(몇% 완료) 화면 — 어떤 화면 비율에서도 잘림·찌그러짐 없게 ══ */
+#panel{left:0!important;right:0!important;width:auto!important;max-width:100vw;overflow:hidden}
+#panel .phdr{min-width:0;gap:8px}
+#panel .phdr-r{display:none!important}
+#panel .pbanner{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:2px;align-items:center;padding:10px 16px 10px!important;min-width:0}
+#panel .pb-eye{grid-column:1;grid-row:1;margin:0!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#panel .pb-title{grid-column:1;grid-row:2;margin:0!important;min-width:0;word-break:keep-all;overflow-wrap:anywhere;line-height:1.2;font-size:clamp(20px,min(4.2vw,4.6vh),30px)!important}
+#panel .pb-row{grid-column:2;grid-row:1/span 2;display:flex;align-items:baseline;gap:10px;margin:0!important;white-space:nowrap}
+#panel .pb-pct{font-size:clamp(16px,min(3.5vw,3vh),23px)!important;line-height:1;font-weight:700}
+#panel .pb-right{text-align:left}
+#panel .pb-count{margin:0!important;font-variant-numeric:tabular-nums}
+#panel .pb-bar,#panel .pb-complete{grid-column:1/-1}
+#panel .pb-bar{margin-top:6px}
+#panel .pb-complete{margin-top:6px!important;padding:6px 10px!important}
+@media(max-height:500px){#panel .pb-eye{display:none}#panel .pbanner{padding:6px 14px 8px!important}}
+
+/* 진행률 칸 높이 = "목록으로" 줄 높이 */
+#panel .pbanner{height:var(--phh,58px)!important;box-sizing:border-box;padding:6px 16px 7px!important;row-gap:4px!important;align-content:center;grid-template-rows:auto auto}
+#panel .pb-eye{display:none!important}
+#panel .pb-title{grid-row:1!important;font-size:clamp(17px,min(3vw,4vh),24px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+#panel .pb-row{grid-row:1!important}
+#panel .pb-bar{grid-row:2;margin-top:0!important}
+#panel .pb-complete{display:none!important}
+
+/* 제목 옆 한 줄: 제목 ─── 막대 ─── 93% 14/15 */
+#panel .pbanner{height:44px!important;padding:0 16px!important;grid-template-columns:auto minmax(40px,1fr) auto!important;grid-template-rows:1fr!important;column-gap:12px!important;row-gap:0!important;align-items:center!important}
+#panel .pb-title{grid-column:1!important;grid-row:1!important;max-width:55vw;font-size:clamp(16px,min(2.6vw,3.6vh),21px)!important}
+#panel .pb-bar{grid-column:2!important;grid-row:1!important;margin:0!important;height:6px!important}
+#panel .pb-row{grid-column:3!important;grid-row:1!important}
 </style>
 <script>
 /* PC(윈도우·맥)에서는 공유 창 대신 복사 → 카카오톡 PC에 붙여넣기 */
@@ -1121,7 +1151,7 @@ function iN(item,lang){const n=item.n;if(!n)return'';if(typeof n==='string')retu
 const ing=((m,s,n='',w=null)=>({m,s,n,w}));
 
 /*RB-RECIPES-START*/
-const RB_VER='base-20261202c';
+const RB_VER='base-20261202d';
 const RECIPES=[
  {
   "id": "r1",
